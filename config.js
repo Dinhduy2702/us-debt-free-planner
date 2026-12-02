@@ -15,11 +15,15 @@ window.DEBTFREE_CONFIG = {
     retireSmartUrl: "https://dinhduy2702.github.io/us-retiresmart-planner/",
     youtubeFinance: {
       label: "US Money & 1099 Bundle ($29 · Save $14)",
-      url: "https://897833387907.gumroad.com/l/us-money-1099-tax-bundle-2026"
+      url: "https://897833387907.gumroad.com/l/us-money-1099-tax-bundle-2026?utm_source=web&utm_medium=debtfree&utm_campaign=sp04-bundle"
+    },
+    gumroadDebtOs: {
+      label: "Get Debt Payoff OS ($0 Lite / $19)",
+      url: "https://897833387907.gumroad.com/l/us-debt-snowball-avalanche-credit-os-2026?utm_source=web&utm_medium=debtfree&utm_campaign=sp04-debtos"
     },
     gumroadWealthOs: {
       label: "Get Wealth OS ($0 Lite / $19 Full)",
-      url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026"
+      url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026?utm_source=web&utm_medium=debtfree&utm_campaign=sp04-wealthos"
     }
   },
   affiliates: [

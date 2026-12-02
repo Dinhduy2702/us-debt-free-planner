@@ -704,9 +704,11 @@
     }).join("");
 
     const sheetOffer = CONFIG.ecosystem.gumroadWealthOs;
+    const debtOffer = CONFIG.ecosystem.gumroadDebtOs || sheetOffer;
     const ytOffer = CONFIG.ecosystem.youtubeFinance;
-    const hasSheetUrl = Boolean(sheetOffer.url && sheetOffer.url.trim());
-    const hasYtUrl = Boolean(ytOffer.url && ytOffer.url.trim());
+    const hasSheetUrl = Boolean(sheetOffer && sheetOffer.url && sheetOffer.url.trim());
+    const hasDebtUrl = Boolean(debtOffer && debtOffer.url && debtOffer.url.trim());
+    const hasYtUrl = Boolean(ytOffer && ytOffer.url && ytOffer.url.trim());
 
     const ecoBtns = [
       `<a class="btn btn-sm" href="${CONFIG.ecosystem.smartMoneyCompoundBase}" target="_blank" rel="noopener noreferrer">SmartMoney US</a>`,
@@ -717,18 +719,25 @@
     if (hasYtUrl) {
       ecoBtns.push(`<a class="btn btn-sm" href="${ytOffer.url}" target="_blank" rel="noopener noreferrer">${ytOffer.label}</a>`);
     }
-    if (hasSheetUrl) {
+    if (hasDebtUrl) {
+      ecoBtns.push(`<a class="btn btn-sm btn-primary" href="${debtOffer.url}" target="_blank" rel="noopener noreferrer">${debtOffer.label}</a>`);
+      if (hasSheetUrl && sheetOffer.url !== debtOffer.url) {
+        ecoBtns.push(`<a class="btn btn-sm" href="${sheetOffer.url}" target="_blank" rel="noopener noreferrer">${sheetOffer.label}</a>`);
+      }
+    } else if (hasSheetUrl) {
       ecoBtns.push(`<a class="btn btn-sm btn-primary" href="${sheetOffer.url}" target="_blank" rel="noopener noreferrer">${sheetOffer.label}</a>`);
     } else {
       ecoBtns.push(`<button type="button" class="btn btn-sm btn-primary" data-open-wealth-modal="1">Preview 2026 Wealth OS (Free Lite)</button>`);
     }
     $("ecoLinksContainer").innerHTML = ecoBtns.join("");
 
+    const primaryOffer = hasDebtUrl ? debtOffer : sheetOffer;
+    const hasPrimaryUrl = Boolean(primaryOffer && primaryOffer.url && primaryOffer.url.trim());
     document.querySelectorAll("[data-result-cta]").forEach((box) => {
       const key = box.dataset.resultCta;
       const copy = RESULT_CTA_COPY[key] || RESULT_CTA_COPY.planner;
-      const btn = hasSheetUrl
-        ? `<a class="btn btn-primary btn-sm" href="${sheetOffer.url}" target="_blank" rel="noopener noreferrer">${sheetOffer.label}</a>`
+      const btn = hasPrimaryUrl
+        ? `<a class="btn btn-primary btn-sm" href="${primaryOffer.url}" target="_blank" rel="noopener noreferrer">${primaryOffer.label}</a>`
         : `<button type="button" class="btn btn-primary btn-sm" data-open-wealth-modal="1">Preview 2026 Wealth OS (Free Lite)</button>`;
       box.innerHTML = `
         <div class="result-cta-copy">
